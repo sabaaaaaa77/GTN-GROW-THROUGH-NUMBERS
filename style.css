@@ -1,0 +1,1426 @@
+
+
+body { 
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  margin: 0;
+  padding: 0;
+ 
+}
+
+
+/* BACKGROUND OVERLAY FOR THE VECTEEZY IMAGE */
+.overlay {
+    position: fixed;
+    top: 0; 
+    left: 0;
+    width: 100%; 
+    height: 100%;
+    z-index: -1; 
+    opacity: 1; /* სრულად ხილული */
+   
+    /* 1. ფოტოს დაყენება და ფიქსაცია */
+    /* background-image: url("page-turner.png"); */ 
+    background-color: white;
+    background-size: cover; 
+    background-position: center center;
+    background-attachment: fixed; /* ფონი არ იმოძრავებს სქროლვისას */
+
+    /* 2. ცისფერი გამჭვირვალე ფენა (Overlay Tint) */
+    /* ეს აძლიერებს ფერის ეფექტს და ამცირებს კონტრასტს, რომ ტექსტი უკეთ გამოჩნდეს */
+  
+}
+@media (max-width: 900px) {
+  body {
+    background-attachment: scroll !important;
+  }
+}
+
+/* Universal button style */
+.btn-primary, .cta-button, .cta-form button {
+  display: inline-block;
+  background: linear-gradient(135deg, #007bff, #0056b3);
+  color: #fff;
+  padding: 12px 30px;
+  text-decoration: none;
+  border-radius: 50px;
+  font-weight: bold;
+  box-shadow: 0 5px 20px rgba(0,0,0,0.3);
+  transition: all 0.3s ease;
+}
+
+.btn-primary:hover, .cta-button:hover, .cta-form button:hover {
+  transform: translateY(-3px) scale(1.05);
+  box-shadow: 0 8px 25px rgba(0,0,0,0.4);
+}
+
+/* Section fade-in animation */
+section {
+  padding: 5rem 0;
+  animation: fadeIn 1.2s ease-in-out;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(40px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Cards style improvement */
+.pricing-card, .service-item, .why-us-item {
+  background: rgba(255,255,255,0.08);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 15px;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.pricing-card:hover, .service-item:hover, .why-us-item:hover {
+  transform: translateY(-8px);}
+/* --- Header Base --- */
+/* Header Base */
+header {
+ background: rgba(15, 15, 15, 0.9);
+
+  position: fixed;
+  top: 0;
+  width: 100%;
+  z-index: 1000;
+  transition: all 0.3s ease;
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 15px 25px;
+}
+
+nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+/* Logo Styling - MODIFIED */
+.logo a {
+    /* ძველი სტილები: */
+    /* font-size: 1.8rem; */
+    /* font-weight: 700; */
+    /* color: #fff; */
+    /* text-decoration: none; */
+    /* text-transform: uppercase; */
+    /* letter-spacing: 1px; */
+    /* transition: 0.3s; */
+    
+    /* ლოგოს სურათის და ტექსტის გვერდიგვერდ განლაგება */
+    display: flex;
+    align-items: center; /* ვერტიკალური გასწორება ცენტრში */
+
+    /* ტექსტის სტილები (თუ გსურთ შეინარჩუნოთ) */
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: #fff;
+    text-decoration: none;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    transition: 0.3s;
+}
+
+/* New Style for the Logo Image */
+.header-logo {
+    /* სურათის ზომა */
+    height: 65px; /* დააყენეთ სასურველი სიმაღლე */
+    width: auto; 
+    
+    /* დაშორება "GTN" ტექსტისგან */
+    margin-right: 1px; 
+    
+    /* თუ ლოგო კვადრატულია და გსურთ ოდნავ მომრგვალება */
+    /* border-radius: 5px; */
+}
+
+/* Language Switch - Adjustments to align with logo */
+.lang-switch {
+    /* ლოგოს და ენის გადამრთველის გასწორება nav-ში */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-left: auto;
+    margin-right: 15px; /* ოდნავ მეტი დაშორება ბურგერიდან */
+    z-index: 1101;
+}
+
+/* Desktop Layout Adjustment */
+@media (min-width: 768px) {
+    /* Desktop-ზე ბურგერი ქრება, ამიტომ ენის გადამრთველს ვუშვებთ ბოლოსკენ */
+     .lang-switch {
+        /* აქ შეგიძლიათ დაარეგულიროთ დაშორება */
+        margin-right: 20px; 
+    }
+    
+    /* ... დანარჩენი სტილები ... */
+}
+
+.logo a:hover {
+  color:#1D3C60;
+}
+
+/* Language Switch */
+.lang-switch {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-left: auto;
+  margin-right: 10px;
+  z-index: 1101;
+}
+
+#lang-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  outline: none;
+  padding: 0;
+}
+
+#lang-btn img {
+  width: 32px;
+  height: auto;
+  border-radius: 3px;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  display: block;
+}
+
+#lang-btn:hover img {
+  transform: scale(1.1);
+  box-shadow: 0 0 6px #1D3C60;
+}
+
+/* Burger Menu Button */
+.burger-menu-btn {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+  width: 32px;
+  height: 26px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  z-index: 1100;
+  outline: none;
+  transition: transform 0.3s ease;
+}
+
+.bar {
+  width: 100%;
+  height: 3px;
+  background-color: #fff;
+  border-radius: 2px;
+  transition: all 0.4s ease;
+}
+
+/* Burger Animation */
+.burger-menu-btn.is-active .bar:nth-child(1) {
+  transform: translateY(9px) rotate(45deg);
+}
+
+.burger-menu-btn.is-active .bar:nth-child(2) {
+  opacity: 0;
+}
+
+.burger-menu-btn.is-active .bar:nth-child(3) {
+  transform: translateY(-9px) rotate(-45deg);
+}
+
+/* Main Menu */
+.main-menu {
+  position: fixed;
+  top: 0;
+  right: -100%;
+  width: 100%;
+  height: 100vh;
+  background: rgba(10, 10, 10, 0.96);
+  backdrop-filter: blur(8px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  list-style: none;
+  transition: right 0.5s ease;
+  gap: 25px;
+  padding: 0;
+  margin: 0;
+}
+
+.main-menu.active {
+  right: 0;
+}
+
+.main-menu li a {
+  color: #fff;
+  font-size: 1.4rem;
+  text-decoration: none;
+  font-weight: 500;
+  letter-spacing: 1px;
+  transition: color 0.3s ease, transform 0.3s ease;
+}
+
+.main-menu li a:hover {
+  color: #1D3C60;
+  transform: scale(1.05);
+}
+
+/* Desktop Layout */
+@media (min-width: 768px) {
+  .burger-menu-btn {
+    display: none;
+  }
+
+  .main-menu {
+    position: static;
+    flex-direction: row;
+    height: auto;
+    background: none;
+    right: 0;
+    gap: 20px;
+  }
+
+  .main-menu li a {
+    font-size: 1rem;
+  }
+}
+
+
+
+/* Hero Section */
+.hero-section {
+    color: #1D3C60;
+    text-align: center;
+    padding: 6rem 0;
+    border-radius: 10px;
+    margin: 20px;
+    animation: fadeIn 1s ease-in-out;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.hero-section h1 {
+    font-size: 3.5rem;
+    margin-bottom: 1.5rem;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+/* 📱 მცირე ეკრანებისთვის (მობილური) */
+@media (max-width: 768px) {
+    .hero-section {
+        padding: 3rem 1rem;
+        margin: 10px;
+    }
+
+    .hero-section h1 {
+        font-size: 2.2rem;
+        line-height: 1.3;
+    }
+}
+
+/* 💻 საშუალო ზომის ეკრანებისთვის (ტაბლეტები და პატარა ლეპტოპები) */
+@media (min-width: 769px) and (max-width: 1200px) {
+    .hero-section {
+        padding: 4rem 2rem;
+        margin: 15px;
+    }
+
+    .hero-section h1 {
+        font-size: 2.8rem;
+    }
+}
+
+/* 🖥️ დიდი ეკრანებისთვის */
+@media (min-width: 1201px) {
+    .hero-section h1 {
+        font-size: 3.5rem;
+    }
+}
+
+
+.cta-button {
+    display: inline-block;
+    background: #fff;
+    color: #007bff;
+    padding: 12px 25px;
+    text-decoration: none;
+    border-radius: 50px;
+    font-weight: bold;
+    margin-top: 1.5rem;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+    transition: all 0.3s ease;
+}
+
+.cta-button:hover {
+    background: #e9e9e9;
+    transform: translateY(-3px);
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.3);
+} 
+
+
+/* CTA Section */
+/* CTA Section */
+.cta-section {
+  
+    color: #1D3C60;
+    padding: 6rem 0;
+}
+
+.cta-content {
+    display: flex;
+    align-items: center;
+    color: #1D3C60;
+    gap: 40px;
+}
+
+.cta-text {
+    flex: 1; 
+     color: #1D3C60;
+}
+
+.cta-text h2 {
+    font-size: 2rem;
+     color: #1D3C60;
+    line-height: 1.2;
+}
+
+.cta-text p {
+    font-size: 1.2rem;
+   
+    margin-top: 1rem;
+}
+
+.cta-image {
+    flex: 1;
+    text-align: right;
+}
+
+.cta-image img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 15px;
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+}
+
+.cta-form {
+    display: flex;
+    gap: 10px;
+    margin-top: 2rem;
+    flex-wrap: wrap;
+}
+
+.cta-form input[type="email"] {
+    flex: 1;
+    padding: 15px 20px;
+    border: none;
+    border-radius: 50px;
+    background: #2a2a4a;
+    color: #fff;
+}
+
+.cta-form input[type="email"]::placeholder {
+    color: #aaa;
+}
+
+
+
+.cta-alt-text {
+    font-size: 0.9rem;
+    margin-top: 1rem;
+    color: #aaa;
+    text-align: center;
+    width: 100%;
+}
+
+/* --- მობილური მოწყობილობებისთვის (პატარა ეკრანები) --- */
+@media (max-width: 768px) {
+    .cta-content {
+        flex-direction: column; /* სვეტებად განლაგება პატარა ეკრანებზე */
+        text-align: center; /* ტექსტის ცენტრში განთავსება */
+    }
+
+    .cta-text h2 {
+        font-size: 2rem; /* სათაურის ზომის შემცირება */
+    }
+    
+    .cta-image {
+        text-align: center; /* სურათის ცენტრში განთავსება */
+        margin-top: 2rem;
+    }
+
+    .cta-form {
+        flex-direction: column; /* ფორმის ელემენტების სვეტებად განლაგება */
+    }
+
+    .cta-form button {
+        width: 100%; /* ღილაკის მთლიან სიგანეზე გაწელვა */
+    }
+}
+ 
+
+/* სერვისების გეგმების სექცია */
+.pricing-section {
+    
+    color: #fff;
+    padding: 6rem 0;
+}
+
+.pricing-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+    margin-top: 3rem;
+    text-align: center;
+}
+
+.pricing-card {
+   
+    padding: 2rem;
+    border-radius: 15px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.pricing-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+}
+
+.pricing-card h3 {
+    font-size: 1.5rem;
+    margin-bottom: 1.5rem;
+    color:#007bff ;
+    font-weight: 600;
+}
+.pricing::before {
+  content: '';
+  position: absolute;
+  width: 100px;
+  background-image: linear-gradient(180deg, rgb(0, 183, 255), rgb(255, 48, 255));
+  height: 130%;
+  animation: rotBGimg 3s linear infinite;
+  transition: all 0.2s linear;
+}
+
+@keyframes rotBGimg {
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
+}
+.features-list {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 2rem 0;
+}
+
+.features-list li {
+    font-size: 1rem;
+    margin-bottom: 15px;
+    text-align: left;
+    display: flex;
+    align-items: center;
+    color: #ccc;
+}
+
+.features-list li i {
+    color:#007bff ;
+    margin-right: 10px;
+}
+
+.btn-primary {
+    display: inline-block;
+    background: #007bff;
+    color: #fff;
+    padding: 12px 30px;
+    text-decoration: none;
+    border-radius: 50px;
+    font-weight: bold;
+    transition: background 0.3s ease, transform 0.3s ease;
+}
+
+.btn-primary:hover {
+    background: #0056b3;
+    transform: scale(1.05);
+}
+/* Sections */
+section {
+    padding: 4rem 0;
+}
+
+section h2 {
+    font-size: 2.5rem;
+    text-align: center;
+    margin-bottom: 1rem;
+    color: #0056b3;
+    position: relative;
+}
+
+section h2::after {
+    content: '';
+    display: block;
+    width: 80px;
+    height: 4px;
+   
+    margin: 10px auto 0;
+    border-radius: 2px;
+}
+
+/* Services Section */
+.services-section .service-item,
+.why-us-section .why-us-item {
+    background: #fff;
+    padding: 2.5rem;
+    border-radius: 15px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    text-align: center;
+}
+
+.services-section .service-item:hover,
+.why-us-section .why-us-item:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+}
+
+.services-grid, .why-us-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+    margin-top: 3rem;
+}
+
+.service-item h3 {
+    color: black;
+}
+
+/* Why Us Section */
+.why-us-section {
+    background: #12122b;
+    color:#007bff;
+    padding: 4rem 0;
+}
+
+ .why-us-section p {
+    color: black;
+}
+.h22{
+    color: #007bff;
+} 
+.p22{
+    color: #007bff;
+}
+.why-us-item {
+    background: #1c1c3f;
+}
+
+.why-us-item i {
+    font-size: 3.5rem;
+    color: #007bff;
+    margin-bottom: 1.5rem;
+}
+
+.why-us-item h3 {
+    font-weight: 600;
+}
+
+/* Footer */
+/* Footer */
+/* Footer Base */
+.site-footer {
+  background: #222;
+  color: #ddd;
+  padding: 40px 0 20px;
+  margin-top: 50px;
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  align-items: center;
+  gap: 30px;
+}
+
+/* Footer Text Columns */
+.footer-col h3, 
+.footer-col h4 {
+  color: #fff;
+  margin-bottom: 15px;
+}
+
+.footer-col p {
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.footer-col ul {
+  list-style: none;
+  padding: 0;
+}
+
+.footer-col ul li {
+  margin-bottom: 10px;
+  font-size: 14px;
+}
+
+.footer-col ul li a {
+  color: #ddd;
+  text-decoration: none;
+  transition: color 0.3s;
+}
+
+.footer-col ul li a:hover {
+  color: #007bff;
+}
+
+/* Footer Logo - Right Side */
+.footer-logo-col {
+  text-align: right; /* მარჯვენა მხარეს */
+}
+
+.footer-logo-img {
+  width: 200px; /* ოდნავ დიდი ლოგო */
+  height: auto;
+  
+  transition: transform 0.3s ease, filter 0.3s ease;
+}
+
+.footer-logo-img:hover {
+  transform: scale(1.08);
+
+}
+
+/* Footer Bottom */
+.footer-bottom {
+  text-align: center;
+  border-top: 1px solid #444;
+  margin-top: 30px;
+  padding-top: 15px;
+  font-size: 14px;
+}
+/* Responsive Fix for Footer Layout */
+@media (max-width: 768px) {
+  .footer-grid {
+    grid-template-columns: 1fr; /* სვეტები გადადის ვერტიკალურად */
+    text-align: center; /* ცენტრში გასწორება */
+  }
+
+  .footer-col {
+    text-align: center;
+  }
+
+  .footer-logo-col {
+    text-align: center; /* მობილურზე ლოგო ცენტრში გადავა */
+    margin-top: 15px;
+  }
+
+  .footer-logo-img {
+    width: 160px; /* ოდნავ მცირე ლოგო მობილურზე */
+  }
+}
+
+
+/* ================================================= */
+/* ძირითადი ცვლადები და გლობალური სტილი */
+/* ================================================= */
+
+:root {
+    --primary-color: #007bff; /* ნათელი ლურჯი */
+    --secondary-color: #0056b3; /* მუქი ლურჯი */
+    --background-light: #f5faff; /* ძალიან ღია ცისფერი */
+    --text-dark: #333;
+    --text-medium: #555;
+}
+
+/* გლობალური სტილი სექციებისთვის */
+section {
+    padding: 6rem 0; 
+    /* რბილი ანიმაცია, რომ სექციები ნელა გამოჩნდეს */
+    animation: fadeIn 1.2s ease-out; 
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.container {
+    max-width: 1200px;
+    margin: auto;
+    padding: 0 25px; 
+}
+
+/* ================================================= */
+/* ABOUT HERO SECTION - სათაურის სექცია */
+/* ================================================= */
+
+
+
+.about-hero h1 {
+    font-size: 3.5rem;
+    margin-bottom: 0.5rem;
+ 
+    /* მსუბუქი ჩრდილი უკეთესი აღქმისთვის */
+    text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+.about-hero p {
+    font-size: 1.2rem;
+    max-width: 800px;
+    margin: 0 auto;
+    color: var(--text-medium);
+    font-weight: 400;
+}
+
+/* ================================================= */
+/* ABOUT CONTENT SECTION - ძირითადი კონტენტი */
+/* ================================================= */
+
+.about-body{
+   font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  margin: 0;
+  padding: 0;
+  line-height: 1.6;
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed; 
+  background: white; 
+  background-image: url("page-turner.png");
+}
+.body-overlay {
+     z-index: -1; 
+    opacity: 1; /* სრულად ხილული */
+   
+    /* 1. ფოტოს დაყენება და ფიქსაცია */
+    background-image: url("page-turner.png");
+    background-size: cover; 
+    background-position: center center;
+    background-attachment: fixed; /* ფონი არ იმოძრავებს სქროლვისას */ 
+}
+
+
+/* Grid Layout (ორი სვეტი) */
+.about-grid {
+    display: grid;
+    /* 1:1 სვეტების თანაფარდობა */
+    grid-template-columns: 1fr 1fr; 
+    gap: 40px;
+}
+
+/* mission-vision - ინდივიდუალური ბლოკის სტილი */
+.mission-vision {
+    background: var(--background-light); /* ღია ცისფერი ფონი უკეთესი კონტრასტისთვის */
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+}
+
+.mission-vision h2, .mission-vision h3 {
+    color: var(--primary-color);
+    margin-top: 0;
+    font-size: 1.6rem;
+    padding-bottom: 10px;
+    margin-bottom: 15px;
+    /* საზღვარი სათაურის ქვემოთ */
+    border-bottom: 2px solid rgba(0, 123, 255, 0.2); 
+}
+
+.about-content p {
+    color: var(--text-dark); 
+    line-height: 1.75; /* ტექსტის დაშორება გაუმჯობესებული კითხვადობისთვის */
+    margin-bottom: 20px;
+    font-size: 1rem;
+}
+
+/* მისია/დაპირება სტილი */
+.mission-vision p[style*="font-weight: bold"] {
+    padding: 15px;
+    background-color: rgba(0, 123, 255, 0.1);
+    border-left: 5px solid var(--primary-color);
+    border-radius: 5px;
+}
+
+/* features-list - უპირატესობების სია */
+.features-list {
+    list-style: none;
+    padding: 0;
+    margin-top: 20px;
+}
+
+.features-list li {
+    font-size: 1.05rem;
+    margin-bottom: 12px;
+    display: flex;
+    align-items: flex-start;
+    color: var(--text-dark);
+    font-weight: 500;
+}
+
+.features-list li i {
+    color: var(--secondary-color);
+    margin-right: 12px;
+    font-size: 1.2rem;
+    /* იკონი ცენტრში */
+    transform: translateY(2px); 
+}
+
+/* ================================================= */
+/* მედია ქუერი (რეაგირებადი დიზაინი) */
+/* ================================================= */
+
+@media (max-width: 992px) {
+    .about-grid {
+        grid-template-columns: 1fr; /* 992px-ზე ქვემოთ ერთ სვეტად დალაგება */
+    }
+
+    .about-content {
+        padding: 4rem 0;
+    }
+}
+
+@media (max-width: 600px) {
+    .about-hero h1 {
+        font-size: 2.5rem;
+    }
+    
+    .about-hero p {
+        font-size: 1rem;
+    }
+
+    .mission-vision {
+        padding: 20px;
+    }
+}
+                      
+/* FAQ Section */
+.faq-section {
+  padding: 60px 20px;
+ 
+  background-blend-mode: overlay; 
+ 
+}
+
+
+.faq-section .section-title {
+  text-align: center;
+  font-size: 2rem;
+  margin-bottom: 40px;
+  color: #222;
+}
+
+.faq-container {
+  max-width: 900px; 
+  width: 100%;
+  margin: 0 auto;
+}
+
+.faq-item {
+  border-radius: 12px;
+  margin-bottom: 15px;
+  overflow: hidden;
+  background: #fff;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+  transition: all 0.3s ease;
+}
+
+.faq-item:hover {
+  transform: translateY(-2px);
+}
+
+.faq-question {
+  width: 100%;
+  text-align: left;
+  padding: 18px 20px;
+  font-size: 1.1rem;
+  font-weight: 600;
+  background: none;
+  border: none;
+  outline: none;
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.faq-question .icon {
+  font-size: 1.3rem;
+  transition: transform 0.3s ease;
+}
+
+.faq-answer {
+  max-height: 0;
+  overflow: hidden;
+  background: #fafafa;
+  padding: 0 20px;
+  transition: all 0.4s ease;
+}
+
+.faq-answer p {
+  padding: 15px 0;
+  font-size: 1rem;
+  color: #444;
+  line-height: 1.6;
+}
+
+/* When Active */
+.faq-item.active .faq-answer {
+  max-height: 200px;
+}
+
+.faq-item.active .faq-question .icon {
+  transform: rotate(45deg);
+  color: #0077cc;
+}
+
+
+
+/* Trust Section Styles */
+.trust-section {
+    padding: 60px 20px;
+    background-color: #f9f9f9; /* ღია ფონი, რომ გამორჩეული იყოს */
+    text-align: center;
+}
+
+.stats-grid {
+    display: flex;
+    justify-content: space-around;
+    gap: 20px;
+    margin-bottom: 50px;
+    padding: 30px 0;
+    border-bottom: 1px solid #eee;
+}
+
+.stat-item {
+    text-align: center;
+}
+
+.stat-number {
+    font-size: 48px; /* დიდი ციფრები */
+    color: #007bff; /* თქვენი მთავარი ფერი */
+    margin: 0;
+}
+
+.stat-desc {
+    font-size: 18px;
+    color: #555;
+    margin-top: 5px;
+}
+
+.testimonials-title {
+    margin-bottom: 40px;
+    font-size: 32px;
+}
+
+.testimonials-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); /* 3 სვეტი დესკტოპზე */
+    gap: 30px;
+    text-align: left;
+}
+
+.testimonial-card {
+    background: #fff;
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08); /* ჩრდილი 3D ეფექტისთვის */
+    border-top: 4px solid #007bff;
+}
+
+.quote-text {
+    font-style: italic;
+    color: #333;
+    margin-bottom: 15px;
+    line-height: 1.6;
+}
+
+.client-name {
+    font-weight: bold;
+    color: #007bff;
+    font-size: 16px;
+}
+
+/* მობილურისთვის */
+@media (max-width: 768px) {
+    .stats-grid {
+        flex-direction: column;
+        align-items: center;
+    }
+    .stat-number {
+        font-size: 36px;
+    }
+    .testimonials-grid {
+        grid-template-columns: 1fr; /* ერთი სვეტი */
+    }
+}
+ /* ----------------------------------------------------
+   ენის გადამრთველი (Lang Switch) - მინიმალისტური დიზაინი
+   ---------------------------------------------------- */
+
+.lang-switch {
+    /* უზრუნველყოფს პოზიციონირებას ჰედერში */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+    margin-left: 15px; /* დაშორება სხვა ელემენტებისგან (დესკტოპზე) */
+}
+
+#lang-btn {
+    /* ღილაკის სტილი: მინიმალური, გამჭვირვალე */
+    background-color: transparent; 
+    border: 1px solid #ccc; /* ძალიან ღია, ნეიტრალური ჩარჩო */
+    border-radius: 6px; 
+    padding: 5px 8px; /* მცირე ზომა */
+    cursor: pointer;
+    transition: all 0.25s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05); /* ძალიან მსუბუქი ჩრდილი */
+}
+
+#lang-btn:hover {
+    /* ჰოვერ ეფექტი: ოდნავ ამჩნევა */
+    background-color: #f0f0f0; 
+    border-color: #a0a0a0; /* ჩარჩოს ოდნავ გამუქება */
+    transform: translateY(-1px); /* ოდნავ აწევა */
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1); 
+}
+
+#lang-btn:active {
+    /* დაჭერის ეფექტი */
+    background-color: #e0e0e0; 
+    transform: translateY(0); 
+    box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.1); /* შიდა ჩრდილით */
+}
+
+#lang-flag {
+    /* დროშის სტილი */
+    width: 22px; /* სტანდარტული ზომა */
+    height: auto; 
+    object-fit: cover;
+    border-radius: 2px;
+    margin: 0;
+    vertical-align: middle;
+}
+
+/* ----------------------------------------------------
+   მობილურის ადაპტაცია (განლაგების შენარჩუნება)
+   ---------------------------------------------------- */
+@media (max-width: 768px) {
+    /* ეს ნაწილი მნიშვნელოვანია, რადგან Flexbox-ის order-ი განსაზღვრავს ადგილს */
+    .lang-switch {
+        /* order: 2 უზრუნველყოფს, რომ ის იყოს მარჯვენა კუთხეში */
+        order: 2; 
+        margin-right: 0;
+        margin-left: 15px; /* დაშორება ბურგერ მენიუსგან */
+    }
+} 
+
+
+
+/* ძირითადი სტილები */
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px; 
+   
+}
+
+.contact-section {
+    padding: 60px 20px;
+}
+
+.contact-section h1 {
+    text-align: center;
+    margin-bottom: 10px;
+    color: #333; /* თქვენი მთავარი ფერი */
+}
+
+.contact-section p {
+    text-align: center;
+    margin-bottom: 40px;
+    color: #666;
+}
+
+/* გრიდის სტილი */
+.contact-grid {
+    display: flex;
+    gap: 40px;
+    margin-bottom: 60px;
+}
+
+/* საკონტაქტო ფორმა და ინფორმაცია (დესკტოპზე) */
+.contact-form, .contact-info {
+    flex: 1; /* თანაბრად გაყოფა */
+    padding: 20px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+}
+
+/* საკონტაქტო ინფორმაციის სტილები */
+.contact-info ul {
+    list-style: none;
+    padding: 0;
+}
+
+.contact-info li {
+    margin-bottom: 15px; 
+    list-style: none;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.contact-info i {
+    font-size: 1.2em;
+    color: #007bff; /* აქცენტის ფერი */
+}
+
+/* ფორმის სტილები */
+.form-group {
+    margin-bottom: 15px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: bold;
+}
+
+.form-group input[type="text"],
+.form-group input[type="email"],
+.form-group input[type="tel"],
+.form-group textarea {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    box-sizing: border-box; /* რომ padding არ ზრდიდეს სიგანეს */
+}
+
+.form-group textarea {
+    resize: vertical;
+}
+
+.submit-btn {
+    background-color: #007bff;
+    color: white;
+    padding: 12px 20px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 16px;
+    transition: background-color 0.3s;
+}
+
+.submit-btn:hover {
+    background-color: #0056b3;
+}
+
+
+
+
+
+
+/* Submit Button */
+.submit-btn {
+  display: block;
+  width: 100%;
+  padding: 14px;
+  border: none;
+  border-radius: 50px;
+  background: linear-gradient(135deg, #00aaff, #0077ff);
+  color: #fff;
+  font-size: 1.1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.submit-btn:hover {
+  background: linear-gradient(135deg, #0090dd, #0066cc);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 15px rgba(0, 150, 255, 0.4);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .contact-section {
+    padding-top: 100px;
+  }
+
+  .contact-info, .contact-form {
+    padding: 30px 25px;
+  }
+
+  .contact-section h1 {
+    font-size: 2rem;
+  }
+}
+
+
+
+
+
+/* რუკის სტილი */
+.map-container {
+    margin-top: 20px;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.map-container h2 {
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+/* რეაგირებადი დიზაინი (მობილურისთვის) */
+@media (max-width: 768px) {
+    .contact-grid {
+        flex-direction: column; /* მობილურზე ერთმანეთის ქვეშ განთავსება */
+    }
+}
+
+
+
+
+
+.cta1 {
+  /* inline-block, px-8 py-3, text-lg, rounded-xl */
+  display: inline-block;
+  padding: 12px 32px; /* px-8 py-3 */
+  font-size: 1.125rem; /* text-lg */
+  font-weight: 800; /* font-extrabold */
+  text-decoration: none; /* ბმულის ქვედა ხაზის მოსაშორებლად */
+  
+  /* ფერი და ჩრდილი: bg-indigo-600, text-white, shadow-2xl, border-b-4 border-indigo-800 */
+  background-color: #4f46e5; /* indigo-600 */
+  color: #ffffff; /* text-white */
+  border-radius: 0.75rem; /* rounded-xl */
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25); /* shadow-2xl */
+  border-bottom: 4px solid #3730a3; /* border-b-4 border-indigo-800 */
+  
+  /* გადასვლები (Transitions): transition duration-300 */
+  transition: all 0.3s ease;
+  cursor: pointer;
+}
+
+/* ფორმის კონტეინერი ღილაკის ცენტრირებისთვის */
+.cta1-form {
+  text-align: center; /* ცენტრში განთავსება */
+  margin-top: 1.5rem; 
+  margin-bottom: 1.5rem;
+}
+
+/* ჰოვერ ეფექტი: hover:bg-indigo-700, hover:scale-105 */
+.cta1:hover {
+  background-color: #4338ca; /* indigo-700 */
+  transform: scale(1.05);
+}
+
+/* დაჭერის (Active) ეფექტი: active:scale-95 */
+.cta1:active {
+  transform: scale(0.95);
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+  border-bottom: 2px solid #3730a3;
+}
+
+
+.animated-services {
+  text-align: center;
+  padding: 80px 0;
+  background: linear-gradient(180deg, #f8f9fa 0%, #ffffff 100%);
+}
+.service-cards {
+  display: flex;
+  justify-content: center;
+  gap: 30px;
+  flex-wrap: wrap;
+}
+.service-card {
+  background: white;
+  border-radius: 15px;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+  padding: 30px;
+  width: 300px;
+  transition: transform 0.4s, box-shadow 0.4s;
+}
+.service-card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 8px 30px rgba(0,0,0,0.15);
+}
+.service-card i {
+  font-size: 40px;
+  color: #0066cc;
+  margin-bottom: 15px;
+}
+
+
+
+
+.reveal {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: all 0.8s ease;
+}
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+
+
+#scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 4px;
+  background: linear-gradient(90deg, #007bff, #00bcd4);
+  width: 0;
+  z-index: 9999;
+}
+.satauri{
+  display: flex;
+  justify-content: center; 
+   color: #12122b;
+} 
+
+
+.hero-section h1 {
+  font-size: 2.5rem;
+  text-align: center;
+  perspective: 1000px;
+  transform-style: preserve-3d;
+  transition: transform 0.1s ease-out;
+}
+
+.imgs{
+  display: flex;
+  justify-content: center;
+}
+/* 📱 Responsive for small screens */
+@media (max-width: 768px) {
+  .imgs {
+    flex-direction: column; /* ფოტოები გადადის ვერტიკალურად */
+    align-items: center; /* ცენტრში გასწორება */
+    gap: 20px; /* ცოტა მეტი დაშორება მობილურზე */
+  }
+
+  .imgs img {
+    width: 90%; /* მობილურზე ფოტოს ზომა ეკრანს მოერგება */
+    max-width: 350px;
+    height: auto;
+  }
+}
